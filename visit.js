@@ -1,6 +1,6 @@
 /* 방문자 수: 폰마다 만든 임의 번호로 하루 한 번만 센다. 서버가 답한 실제 숫자만 보여 주고, 답이 없으면 아무것도 띄우지 않는다 */
 (function () {
-  var U = 'https://kfsclopdtaqeigcbpjgl.supabase.co/rest/v1/rpc/visit', K = 'sb_publishable_', N = 'dogv_vid', last = '', el = null;
+  var U = 'https://kfsclopdtaqeigcbpjgl.supabase.co/rest/v1/rpc/visit', K = 'sb_publishable_xodidncYzcV8vPCqH_mhew_ekHELCeB', N = 'dogv_vid', last = '', el = null;
   var test = /[?&]room=TEST/i.test(location.search);
   function id() {
     try { var v = localStorage.getItem(N); if (/^[0-9a-f-]{36}$/.test(v || '')) return v; var b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128; var h = Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); v = h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5'); localStorage.setItem(N, v); return localStorage.getItem(N) === v ? v : null; } catch (e) { return null; }
