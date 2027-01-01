@@ -287,7 +287,7 @@ const it=new Map;function Me(o,T,Q){const w=Q+"|"+T;let Oe=it.get(w);return Oe==
   }
  }catch{}
  if(n<6)return;
- const r=Math.round(sr/n),g=Math.round(sg/n),b=Math.round(sb/n),di=de(r,g,b),Xt="#"+[r,g,b].map(Fn=>Fn.toString(16).padStart(2,"0")).join("");
+ const r=Math.round(sr/n),g=Math.round(sg/n),b=Math.round(sb/n),di=de(Math.min(255,Math.round(r*1.12+8)),Math.min(255,Math.round(g*1.12+8)),Math.min(255,Math.round(b*1.12+8))),Xt="#"+[r,g,b].map(Fn=>Fn.toString(16).padStart(2,"0")).join("");
  E.coat=di;E.preset="custom";
  const Jo=d("cropSample");
  Jo&&(Jo.classList.remove("hidden"),Jo.innerHTML=`<i class="dot" style="background:${Xt}"></i>🎨 사진 털색 자동 → 「${po.coats[di].name}」`);
