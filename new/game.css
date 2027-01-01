@@ -1874,6 +1874,52 @@ body.field-on .tabs, body.field-on #topbar { visibility: hidden; } .sqAsk { z-in
 .cropQBtn { min-height: 44px; border-radius: 13px; border: 1px solid #F0DAC0; background: #FFFDF9; font-family: var(--disp); font-size: 13px; color: var(--brown); cursor: pointer; padding: 0 6px; touch-action: manipulation; transition: transform .1s, background .12s, border-color .12s; }
 .cropQBtn:active { transform: scale(.96); background: #FFEFE5; border-color: #FF9A78; }
 .cropQBtn.wide { background: #FFF3D9; border-color: #F0C378; color: #8A4B22; }
-.photoRule { font-size: 13px; line-height: 1.5; color: #6B4A2E; text-align: center; margin: 6px 4px; word-break: keep-all; }
-.faceAsk { text-align: center; } .faceAsk img { width: 108px; height: 108px; object-fit: contain; display: block; margin: 2px auto 8px; } .faceAsk .bigBtn { margin-top: 8px; }
+
+/* 🐾 v4: 배경 자동 지우기 · 지우개 · 업로드 권리 안내 · 공유 동의 */
+.photoRightsNote { margin: 6px 0 0; padding: 8px 10px; border-radius: 12px; background: #FFF3E2; border: 1px solid #FFD9B0; font-size: 11px; line-height: 1.45; color: #7A4A2A; text-align: left; text-wrap: pretty; }
+.photoRightsNote b { color: #A0421F; }
+.cropBgBox { background: #FFF9F0; border: 1px solid #F3D9B8; border-radius: 14px; padding: 8px 8px 6px; margin: 8px 0 4px; }
+.cropBgAuto { width: 100%; min-height: 46px; border-radius: 13px; border: 2px solid #F0B45E; background: linear-gradient(180deg, #FFF2C8, #FFDFA0); font-family: var(--disp); font-size: 15px; color: #7A3F12; cursor: pointer; touch-action: manipulation; transition: transform .1s, filter .12s; }
+.cropBgAuto:active { transform: scale(.97); filter: brightness(.97); }
+.cropBgTools { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 6px; margin-top: 6px; }
+.cropBgT { min-height: 44px; border-radius: 13px; border: 1px solid #F0DAC0; background: #FFFDF9; font-family: var(--disp); font-size: 13px; color: var(--brown); cursor: pointer; padding: 0 4px; touch-action: manipulation; transition: transform .1s, background .12s, border-color .12s; }
+.cropBgT.on { border-color: #FF9A78; background: #FFEFE5; color: #C2553A; box-shadow: 0 3px 10px rgba(240, 140, 100, .22); }
+.cropBgT:active { transform: scale(.96); }
+.cropBgT:disabled { opacity: .45; }
+.cropBgBox .cropSliderRow { margin-top: 2px; }
+.cropBgNote { font-size: 10.5px; line-height: 1.42; color: #8A6447; margin-top: 2px; text-wrap: pretty; }
+#onboardRegister { display: flex; align-items: center; justify-content: center; cursor: pointer; width: 100%; box-sizing: border-box; touch-action: manipulation; }
+.onboardRights { margin: 8px 0 0; padding: 8px 10px; border-radius: 12px; background: #FFF3E2; border: 1px solid #FFD9B0; font-size: 11px; line-height: 1.45; color: #7A4A2A; text-align: left; }
+.onboardSteps4 { margin-bottom: 6px; }
+.faceConsent { text-align: center; }
+.faceConsent .sheetTitle { font-size: 21px; line-height: 1.32; }
+.faceConsentBox { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 6px; text-align: left; }
+.faceConsentBox > div { background: #FFF7EC; border: 1px solid #FFE3C2; border-radius: 13px; padding: 8px 11px; font-size: 12.5px; color: #7A4A2A; }
+.faceConsentBox b { color: #8A4638; }
+.faceConsentBox small { display: block; font-size: 11px; color: #9A7A62; margin-top: 2px; }
+.faceConsent #faceConsentShare { margin-top: 4px; }
+.faceConsent #faceConsentPrivate { margin-top: 7px; font-size: 13px; }
+.faceConsentNote { margin-top: 8px; font-size: 10.5px; color: var(--brown3); line-height: 1.4; }
+
+/* v4 보강: 확정 전 권리 확인 체크 · 신고 사유 · 진짜 견주 배지 · 전광판 안내 */
+.cropRightsCheck { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0 2px; padding: 9px 10px; border-radius: 13px; background: #FFF7EC; border: 1.5px solid #FFD9B0; font-size: 12px; line-height: 1.4; color: #6B4127; cursor: pointer; text-align: left; }
+.cropRightsCheck input { width: 20px; height: 20px; margin: 1px 0 0; flex: 0 0 auto; accent-color: #F0794F; }
+.cropRightsCheck b { color: #A0421F; }
+.cropRightsCheck small { display: block; font-size: 10.5px; color: #94715A; margin-top: 1px; }
+.cropRightWarn { margin: 2px 0 4px; font-size: 11px; color: #C2553A; text-align: center; }
+.bigBtn:disabled { opacity: .48; filter: grayscale(.3); }
+.ownerVerify { margin: 6px 0 0; padding: 8px 10px; border-radius: 13px; background: #FFF9EE; border: 1px solid #F0DCC0; text-align: left; }
+.ovTop { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.ovTop small { font-size: 10.5px; color: #8A6A52; line-height: 1.35; flex: 1 1 150px; }
+.ownerBadgeMini { display: inline-block; font-family: var(--disp); font-size: 11.5px; padding: 3px 8px; border-radius: 99px; background: #EFE6D8; color: #8A7A66; border: 1px solid #E0D0B8; white-space: nowrap; }
+.ownerBadgeMini.on { background: linear-gradient(180deg, #FFF1B8, #FFD86B); color: #7A4A08; border-color: #E0A020; box-shadow: 0 2px 6px rgba(210, 150, 30, .26); }
+.ovBtns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 7px; }
+.ovBtn { display: flex; align-items: center; justify-content: center; min-height: 42px; border-radius: 12px; border: 1px solid #F0DAC0; background: #FFFDF9; font-family: var(--disp); font-size: 12px; color: var(--brown); cursor: pointer; padding: 0 4px; text-align: center; touch-action: manipulation; }
+.ovBtn.done { border-color: #E0B040; background: #FFF6D8; color: #7A4A08; }
+.reportReasons { display: flex; flex-direction: column; gap: 7px; margin: 8px 0 6px; }
+.repReason { min-height: 48px; border-radius: 14px; border: 1.5px solid #FFD0BC; background: #FFF7F2; font-family: var(--disp); font-size: 14px; color: #8A3A22; cursor: pointer; touch-action: manipulation; }
+.repReason:active { transform: scale(.98); background: #FFEDE2; }
+.infoLink { color: #B4532A; font-weight: 700; text-decoration: underline; word-break: break-all; }
+.billboardWarn { margin-top: 6px; padding: 7px 9px; border-radius: 11px; background: #FFF3E2; border: 1px solid #FFD9B0; font-size: 11px; line-height: 1.45; color: #7A4A2A; text-align: left; }
+.billboardWarn b { color: #A0421F; }
 /*끝*/

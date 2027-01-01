@@ -170,6 +170,7 @@
       <div class="cardBody">
         <div class="cardTitleRow"><h3>광장 전광판 띄우기</h3><span class="price">출시 예정 2,900원/일 · 지금 무료 체험</span></div>
         <p class="cardDesc">하루 동안 동네 광장 한가운데 전광판에 우리 강아지를 주인공으로 띄워요. “오늘의 주인공: 내 강아지!”</p>
+        <div class="billboardWarn" id="billboardWarn">🚩 <b>직접 찍은 반려견 사진만 등록 가능하며, 도용·부적절 사진은 예고 없이 내려갈 수 있어요.</b><br>🏅 <b>진짜 견주 배지</b> 강아지만 전광판에 등록·추천할 수 있어요. (미인증이면 버튼을 누를 때 인증 화면으로 안내해요)</div>
         <div class="cardNote hidden" id="billNote"></div>
         <button class="cardBtn mint" id="btnBillboard">전광판에 띄우기 (무료 체험)</button>
       </div>
@@ -287,7 +288,7 @@
 <div id="ld" role="status"><svg viewBox="0 0 120 100" aria-hidden="true"><g stroke="#6B4630" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M28 34c-14 2-16 26-8 34 6 5 12-2 12-12M92 34c14 2 16 26 8 34-6 5-12-2-12-12" fill="#B98556"/><path d="M60 16c24 0 34 16 34 36S80 88 60 88 26 72 26 52s10-36 34-36z" fill="#FCE9CB"/><path d="M52 74q8 8 16 0" fill="none"/></g><g fill="#3F2A1C"><circle cx="45" cy="50" r="5"/><circle cx="75" cy="50" r="5"/><ellipse cx="60" cy="63" rx="7" ry="5"/></g></svg><h1>우리집 강아지 마을</h1><div id="ldBar"><i></i></div><p id="ldMsg">마을로 가는 중…</p><div id="ldBtns"><button id="ldRe">다시 열기</button><button id="ldOut">다른 브라우저로 열기</button></div><small id="ldErr"></small></div>
 <script>
 (function(){
-  var F=[["game.css?v=c7711d0d90", 475806, "/*끝*/"], ["game.js?v=2ada79697f", 1370269, "/*끝*/"]], T=1846075, got=[], stage='받기', over=false, $=function(i){return document.getElementById(i)}, kakao=/KAKAOTALK/i.test(navigator.userAgent);
+  var F=[["game.css?v=c3887aacd9", 480796, "/*끝*/"], ["game.js?v=91b06605f3", 1399343, "/*끝*/"]], T=1880139, got=[], stage='받기', over=false, $=function(i){return document.getElementById(i)}, kakao=/KAKAOTALK/i.test(navigator.userAgent);
   /* 저장된 기록 때문에 못 열면, 기록은 그대로 둔 채 빈 기록으로 한 번 더 연다 */
   var safe=/[?&]safe=1/.test(location.search);
   if(safe){var mem={},ls={getItem:function(k){return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null},setItem:function(k,v){mem[k]=String(v)},removeItem:function(k){delete mem[k]},clear:function(){mem={}},key:function(i){var a=Object.keys(mem);return i<a.length?a[i]:null}};Object.defineProperty(ls,'length',{get:function(){return Object.keys(mem).length}});try{Object.defineProperty(window,'localStorage',{configurable:true,value:ls})}catch(e){}}
