@@ -1874,4 +1874,6 @@ body.field-on .tabs, body.field-on #topbar { visibility: hidden; } .sqAsk { z-in
 .cropQBtn { min-height: 44px; border-radius: 13px; border: 1px solid #F0DAC0; background: #FFFDF9; font-family: var(--disp); font-size: 13px; color: var(--brown); cursor: pointer; padding: 0 6px; touch-action: manipulation; transition: transform .1s, background .12s, border-color .12s; }
 .cropQBtn:active { transform: scale(.96); background: #FFEFE5; border-color: #FF9A78; }
 .cropQBtn.wide { background: #FFF3D9; border-color: #F0C378; color: #8A4B22; }
+.photoRule { font-size: 13px; line-height: 1.5; color: #6B4A2E; text-align: center; margin: 6px 4px; word-break: keep-all; }
+.faceAsk { text-align: center; } .faceAsk img { width: 108px; height: 108px; object-fit: contain; display: block; margin: 2px auto 8px; } .faceAsk .bigBtn { margin-top: 8px; }
 /*끝*/
