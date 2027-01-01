@@ -494,9 +494,9 @@ body.shop .toast { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 24
 .photoPick:active { transform: translateY(1px); }
 .profPhotoNote { font-size: 10.5px; color: var(--brown2); line-height: 1.4; font-weight: 600; }
 
-.cropStage { background: #FFF4E6; border: 1px solid #FFE4C6; border-radius: var(--r-m); padding: 10px; margin: 8px 0 4px; }
+.cropStage { background: #FFF4E6; border: 1px solid #FFE4C6; border-radius: var(--r-m); padding: 9px 8px; margin: 8px 0 4px; }
 .cropTitle { font-family: var(--disp); font-size: 13px; color: #8A5A3A; text-align: center; margin-bottom: 6px; }
-#cropCanvas { display: block; width: 100%; max-width: 268px; aspect-ratio: 1 / 1; margin: 0 auto; border-radius: 18px; touch-action: none; cursor: grab; background: #FFEBCF; box-shadow: inset 0 0 0 2px #fff; }
+#cropCanvas { display: block; width: 100%; max-width: 320px; aspect-ratio: 1 / 1; margin: 0 auto; border-radius: 18px; touch-action: none; cursor: grab; background: #FFEBCF; box-shadow: inset 0 0 0 2px #fff; }
 .cropZoom { width: 100%; margin: 10px 0 2px; accent-color: #FF8A66; height: 44px; }
 .cropHint { font-size: 10.5px; color: var(--brown3); text-align: center; margin-top: 6px; line-height: 1.4; }
 
@@ -653,7 +653,7 @@ div.board { display: grid; gap: 8px; }
 .maskPill:active { transform: scale(.95); }
 .maskSvg { width: 19px; height: 17px; flex: 0 0 19px; fill: #8A5A3A; }
 .maskPill.sel .maskSvg { fill: #C2553A; }
-.cropCanvasWrap { position: relative; width: 100%; max-width: 268px; margin: 0 auto; }
+.cropCanvasWrap { position: relative; width: 100%; max-width: 320px; margin: 0 auto; }
 .cropCanvasWrap #cropCanvas { max-width: none; }
 .cropMiniBox { position: absolute; right: 6px; bottom: 6px; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 3px 2px;
   background: rgba(255, 251, 245, .92); border: 1px solid #fff; border-radius: 13px; box-shadow: 0 3px 10px rgba(120, 80, 50, .22); pointer-events: none; }
@@ -1870,4 +1870,8 @@ body.field-on .tabs, body.field-on #topbar { visibility: hidden; } .sqAsk { z-in
 .rtChip{top:calc(var(--hudTop) + 114px)}
 .plaza-hint{bottom:calc(var(--navB) + 96px)}
 
+.cropQuickRow { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 6px; margin: 7px 0 2px; }
+.cropQBtn { min-height: 44px; border-radius: 13px; border: 1px solid #F0DAC0; background: #FFFDF9; font-family: var(--disp); font-size: 13px; color: var(--brown); cursor: pointer; padding: 0 6px; touch-action: manipulation; transition: transform .1s, background .12s, border-color .12s; }
+.cropQBtn:active { transform: scale(.96); background: #FFEFE5; border-color: #FF9A78; }
+.cropQBtn.wide { background: #FFF3D9; border-color: #F0C378; color: #8A4B22; }
 /*끝*/
