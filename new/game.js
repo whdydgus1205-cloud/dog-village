@@ -43,88 +43,163 @@
   const Et=be.t||0,ye=be.s||1,he=Math.min(1,be.walk||0),Xe=be.phase||0,Ke=Math.max(0,be.hop||0),Bt=be.dance||0,Ft=be.wave||0,Po=be.nap||0,Uo=be.squash||1;
   if(be.shadow!==!1){
     const T0=Math.max(.5,1-Ke/90);
-    o.save(),o.translate(be.x+1*ye,be.y+2),o.scale(1,.42),o.drawImage(m(),-32*ye*T0,-32*ye*T0,64*ye*T0,64*ye*T0),o.restore();
+    o.save(),o.translate(be.x+1*ye,be.y+2),o.scale(1,.42),o.drawImage(m(),-31*ye*T0,-31*ye*T0,62*ye*T0,62*ye*T0),o.restore();
   }
   o.save(),o.translate(be.x,be.y),o.scale(ye*(be.dir||1),ye);
-  const Zo=Math.abs(Math.sin(Xe))*1.4*he+(Bt?Math.abs(Math.sin(Et*5))*3*Bt:0);
-  o.translate(0,-Ke-Zo),Bt&&o.rotate(Math.sin(Et*5)*.07*Bt),be.tilt&&o.rotate(be.tilt),Uo!==1&&o.scale(1/Math.sqrt(Uo),Uo),Po>0&&(o.translate(0,9*Po),o.rotate(-.06*Po));
-  he>0&&o.rotate(Math.sin(Xe)*.045*he);
+  const Zo=Math.abs(Math.sin(Xe))*1.5*he+(Bt?Math.abs(Math.sin(Et*5))*3.2*Bt:0);
+  o.translate(0,-Ke-Zo),Bt&&o.rotate(Math.sin(Et*5)*.075*Bt),be.tilt&&o.rotate(be.tilt),Uo!==1&&o.scale(1/Math.sqrt(Uo),Uo),Po>0&&(o.translate(0,9*Po),o.rotate(-.06*Po));
+  he>0&&o.rotate(Math.sin(Xe)*.05*he);
+  /* jelly squash & stretch: body (and head) gently wobbles like a soft mochi doll */
+  const jl=(he>0?Math.sin(Xe*2)*.03*he:0)+(Bt?Math.sin(Et*10)*.022*Bt:0);
+  jl&&(o.translate(0,-6),o.scale(1+jl*.55,1-jl),o.translate(0,6));
   be.aura&&V(o,be.aura,Et);
-  const Je=soft(Ie),ow=1.5,lc=Ie.collar||"#FF6B5E",me=be.personaWag||1;
-  const Ye=(Math.sin(Et*((4.5+he*9)*(.85+.15*me)))*(.26+.16*he+.22*Bt)+(be.happy||0)*Math.sin(Et*14)*.22)*me;
+  const Je=soft(Ie),ow=1.55,lc=Ie.collar||"#FF6B5E",me=be.personaWag||1;
+  const Ye=(Math.sin(Et*((4.5+he*9)*(.85+.15*me)))*(.30+.18*he+.26*Bt)+(be.happy||0)*Math.sin(Et*14)*.26)*me;
+  const rgbs=(h,a)=>{const c=hx2(h);return"rgba("+c[0]+","+c[1]+","+c[2]+","+a+")"};
+  const mixc=(h,h2,t)=>{const a=hx2(h),b=hx2(h2);return"rgb("+Math.round(a[0]+(b[0]-a[0])*t)+","+Math.round(a[1]+(b[1]-a[1])*t)+","+Math.round(a[2]+(b[2]-a[2])*t)+")"};
+  const Je0=Je.replace(/[\d.]+\)$/,"0)");
+  const bodyC=Ie.body,pawC=Ie.paw||Ie.body,bellyC=Ie.belly,shadeC=Ie.shade;
   o.lineJoin="round",o.lineCap="round";
-  /* tail: behind the body, wags left-right */
-  o.save(),o.translate(19.2,-15.2),o.rotate(.30+Ye),o.scale(1.04,1.04);
-  const tg=o.createLinearGradient(-2,1,12,-11);
-  tg.addColorStop(0,Ie.shade),tg.addColorStop(.45,Ie.paw||Ie.body),tg.addColorStop(1,Ie.belly);
-  const ty=()=>{o.beginPath(),o.moveTo(-2.5,1.5),o.bezierCurveTo(-3.2,-3.4,0.2,-10.2,6.6,-13.8),o.bezierCurveTo(9.8,-15.4,12.6,-13.8,12.4,-10.6),o.bezierCurveTo(12.2,-6.4,8.4,-2.2,4,-0.2),o.bezierCurveTo(1.6,1,-.6,1.9,-2.5,1.5),o.closePath();};
-  ty(),o.fillStyle=tg,o.fill(),o.strokeStyle=Je,o.lineWidth=1.35,o.globalAlpha=.85,o.stroke(),o.globalAlpha=1;
-  o.beginPath(),o.moveTo(2.2,-6.4),o.quadraticCurveTo(5.4,-9.8,9.6,-10.2),o.strokeStyle="rgba(255,255,255,.5)",o.lineWidth=1.25,o.stroke();
-  o.beginPath(),o.moveTo(4.6,-3.4),o.quadraticCurveTo(7,-4.6,8.6,-6.4),o.strokeStyle=Je,o.globalAlpha=.28,o.lineWidth=1,o.stroke(),o.globalAlpha=1;
+
+  /* ---------- fluffy plump tail: behind the body, swings left-right ---------- */
+  o.save(),o.translate(19.2,-11.4),o.rotate(.26+Ye);
+  const tg=o.createLinearGradient(-3,3,13,-18);
+  tg.addColorStop(0,shadeC),tg.addColorStop(.4,bodyC),tg.addColorStop(1,bellyC);
+  const ty=()=>{o.beginPath();
+    o.moveTo(-4.2,2.8);
+    o.bezierCurveTo(-6.4,-3.6,-3.4,-13.6,3.6,-19.2);
+    o.bezierCurveTo(7.4,-22.2,13.6,-20.6,13.8,-15.0);
+    o.bezierCurveTo(14.0,-9.2,9.8,-1.2,4.8,1.8);
+    o.bezierCurveTo(2.0,3.4,-1.8,4.0,-4.2,2.8);
+    o.closePath();};
+  ty(),o.fillStyle=tg,o.fill(),o.strokeStyle=Je,o.lineWidth=ow*.92,o.globalAlpha=.88,o.stroke(),o.globalAlpha=1;
+  o.beginPath(),o.moveTo(0.6,-7.2),o.quadraticCurveTo(4.0,-12.6,9.8,-14.4),o.strokeStyle="rgba(255,255,255,.45)",o.lineWidth=1.35,o.stroke();
+  o.beginPath(),o.moveTo(3.0,-3.0),o.quadraticCurveTo(5.4,-4.4,6.8,-6.4),o.moveTo(6.8,-9.6),o.quadraticCurveTo(8.2,-11.2,8.8,-13.2),o.strokeStyle=Je,o.globalAlpha=.28,o.lineWidth=1.05,o.stroke(),o.globalAlpha=1;
   o.restore();
-  /* hind paws peeking out behind the torso */
-  const hl=Math.max(0,-Math.sin(Xe))*2.1*he,hr=Math.max(0,Math.sin(Xe))*2.1*he;
-  const hf=(cx,lf)=>{
-    o.save(),o.translate(cx,-6.4-lf);
-    o.beginPath(),o.ellipse(0,0,8.8,6.1,0,0,7);
-    const pg=o.createLinearGradient(0,-6,0,6);
-    pg.addColorStop(0,Ie.paw||Ie.body),pg.addColorStop(1,Ie.belly),o.fillStyle=pg,o.fill();
-    o.strokeStyle=Je,o.lineWidth=ow*.82,o.globalAlpha=.8,o.stroke(),o.globalAlpha=1;
-    o.beginPath(),o.moveTo(-2.7,2.2),o.lineTo(-2.7,5.3),o.moveTo(2.7,2.2),o.lineTo(2.7,5.3),o.strokeStyle=Je,o.lineWidth=1.1,o.globalAlpha=.5,o.stroke(),o.globalAlpha=1;
+
+  /* ---------- soft thigh/haunch bulge peeking behind the torso (sitting silhouette) ---------- */
+  const hn=(cx,rot)=>{
+    o.save(),o.translate(cx,-10.4),o.rotate(rot);
+    const hh=()=>{o.beginPath(),o.ellipse(0,0,9.0,10.2,0,0,7)};
+    hh();
+    const hg=o.createLinearGradient(0,-10,0,10);
+    hg.addColorStop(0,bodyC),hg.addColorStop(.62,mixc(bodyC,shadeC,.45)),hg.addColorStop(1,shadeC),o.fillStyle=hg,o.fill();
+    o.save(),hh(),o.clip(),o.beginPath(),o.ellipse(-2.2,-3.0,4.6,5.2,-.2,0,7),o.fillStyle="rgba(255,255,255,.20)",o.fill(),o.restore();
+    hh(),o.strokeStyle=Je,o.lineWidth=ow*.86,o.globalAlpha=.82,o.stroke(),o.globalAlpha=1;
     o.restore();
   };
-  hf(-18.6,hl),hf(18.6,hr);
-  /* front-facing chibi torso */
-  const td=()=>{o.beginPath(),o.moveTo(-17.5,-43),o.bezierCurveTo(-23,-40,-24.5,-33,-24,-25.5),o.bezierCurveTo(-23.6,-16,-19,-9.8,-10.5,-9.4),o.quadraticCurveTo(0,-8.6,10.5,-9.4),o.bezierCurveTo(19,-9.8,23.6,-16,24,-25.5),o.bezierCurveTo(24.5,-33,23,-40,17.5,-43),o.bezierCurveTo(10,-47.5,-10,-47.5,-17.5,-43),o.closePath();};
+  hn(-20.4,-.10),hn(20.4,.10);
+
+  /* ---------- round haunch feet peeking out at the sides, behind the torso ---------- */
+  const hl=Math.max(0,-Math.sin(Xe))*2.3*he,hr=Math.max(0,Math.sin(Xe))*2.3*he;
+  const hf=(cx,rot,lf)=>{
+    o.save(),o.translate(cx,-5.0-lf),o.rotate(rot);
+    const he0=()=>{o.beginPath(),o.ellipse(0,0,7.7,4.9,0,0,7)};
+    he0();
+    const pg=o.createLinearGradient(0,-5,0,5);
+    pg.addColorStop(0,pawC),pg.addColorStop(.55,pawC),pg.addColorStop(1,bellyC),o.fillStyle=pg,o.fill();
+    o.save(),he0(),o.clip(),o.beginPath(),o.ellipse(1.2,3.1,5.8,2.5,0,0,7),o.fillStyle="rgba(255,150,140,.18)",o.fill(),o.restore();
+    he0(),o.strokeStyle=Je,o.lineWidth=ow*.82,o.globalAlpha=.85,o.stroke(),o.globalAlpha=1;
+    o.beginPath(),o.moveTo(-2.4,1.6),o.quadraticCurveTo(-2.2,3.1,-2.6,4.2),o.moveTo(2.0,1.8),o.quadraticCurveTo(2.2,3.2,1.8,4.2),o.strokeStyle=Je,o.lineWidth=1.05,o.globalAlpha=.5,o.stroke(),o.globalAlpha=1;
+    o.beginPath(),o.ellipse(-1.6,-1.5,3.0,1.2,-.15,0,7),o.fillStyle="rgba(255,255,255,.42)",o.fill();
+    o.restore();
+  };
+  hf(-20.6,-.16,hl),hf(20.6,.16,hr);
+
+  /* ---------- soft pear/bean torso: narrow shoulders, plump belly, sits on the ground ---------- */
+  const td=()=>{o.beginPath();
+    o.moveTo(-14.6,-42.5);
+    o.bezierCurveTo(-17.2,-42.3,-19.4,-40.8,-20.6,-38.2);
+    o.bezierCurveTo(-23.4,-33.0,-26.8,-24.4,-26.8,-16.6);
+    o.bezierCurveTo(-26.8,-8.6,-21.8,-2.6,-13.6,-1.5);
+    o.quadraticCurveTo(0,.4,13.6,-1.5);
+    o.bezierCurveTo(21.8,-2.6,26.8,-8.6,26.8,-16.6);
+    o.bezierCurveTo(26.8,-24.4,23.4,-33.0,20.6,-38.2);
+    o.bezierCurveTo(19.4,-40.8,17.2,-42.3,14.6,-42.5);
+    o.quadraticCurveTo(0,-45.2,-14.6,-42.5);
+    o.closePath();};
   td();
-  const tbg=o.createLinearGradient(0,-46,0,-9);
-  tbg.addColorStop(0,Ie.body),tbg.addColorStop(.7,Ie.body),tbg.addColorStop(1,Ie.shade),o.fillStyle=tbg,o.fill();
+  const tbg=o.createLinearGradient(0,-45,0,-1);
+  tbg.addColorStop(0,mixc(bodyC,"#FFFFFF",.18)),tbg.addColorStop(.35,bodyC),tbg.addColorStop(.78,bodyC),tbg.addColorStop(1,shadeC),o.fillStyle=tbg,o.fill();
   o.save(),td(),o.clip();
-  o.beginPath(),o.ellipse(0,-22,12.6,14.6,0,0,7),o.fillStyle=Ie.belly,o.globalAlpha=.78,o.fill(),o.globalAlpha=1;
-  o.beginPath(),o.ellipse(-21.5,-26,7.5,16,.08,0,7),o.fillStyle=Ie.shade,o.globalAlpha=.5,o.fill(),o.globalAlpha=1;
-  o.beginPath(),o.ellipse(21.5,-26,7.5,16,-.08,0,7),o.fillStyle=Ie.shade,o.globalAlpha=.28,o.fill(),o.globalAlpha=1;
-  o.beginPath(),o.ellipse(-7.5,-38.5,10.5,3.8,-.1,0,7),o.fillStyle="rgba(255,255,255,.3)",o.fill();
-  o.beginPath(),o.ellipse(8.5,-37.4,4.4,2.1,.1,0,7),o.fillStyle="rgba(255,255,255,.18)",o.fill();
+  /* soft belly bib with feathered edge */
+  const bgd=o.createRadialGradient(0,-17.6,2.0,0,-17.2,18.0);
+  bgd.addColorStop(0,rgbs(bellyC,1)),bgd.addColorStop(.56,rgbs(bellyC,.96)),bgd.addColorStop(.82,rgbs(bellyC,.55)),bgd.addColorStop(1,rgbs(bellyC,0));
+  o.beginPath(),o.ellipse(0,-17.2,17.4,16.4,0,0,7),o.fillStyle=bgd,o.fill();
+  /* side soft shading and grounding shadow at the bottom */
+  o.beginPath(),o.ellipse(-23.6,-19.0,7.6,17.0,.06,0,7),o.fillStyle=rgbs(shadeC,.52),o.fill();
+  o.beginPath(),o.ellipse(23.6,-19.0,7.6,17.0,-.06,0,7),o.fillStyle=rgbs(shadeC,.30),o.fill();
+  const gsd=o.createLinearGradient(0,-12,0,-0.5);
+  gsd.addColorStop(0,rgbs(shadeC,0)),gsd.addColorStop(1,rgbs(shadeC,.5)),o.fillStyle=gsd,o.fillRect(-28,-12,56,12);
+  /* top light from above + gloss */
+  const tld=o.createLinearGradient(0,-45,0,-26);
+  tld.addColorStop(0,"rgba(255,255,255,.26)"),tld.addColorStop(1,"rgba(255,255,255,0)"),o.fillStyle=tld,o.fillRect(-28,-45,56,20);
+  o.beginPath(),o.ellipse(-10.2,-18.6,4.8,2.3,-.35,0,7),o.fillStyle="rgba(255,255,255,.22)",o.fill();
+  o.beginPath(),o.ellipse(-9.4,-34.6,9.6,4.0,-.18,0,7),o.fillStyle="rgba(255,255,255,.26)",o.fill();
   o.restore();
-  td(),o.strokeStyle=Je,o.lineWidth=ow,o.globalAlpha=.9,o.stroke(),o.globalAlpha=1;
-  /* fluffy chest / neck fur (belly color) */
-  o.beginPath(),o.moveTo(-19.5,-44),o.bezierCurveTo(-24,-40.5,-24.5,-33.5,-20.5,-29.5),o.quadraticCurveTo(-17.5,-25.6,-12.5,-27.6),o.quadraticCurveTo(-6.5,-23.4,-.5,-25.6),o.quadraticCurveTo(5.5,-23.4,11.5,-27.3),o.quadraticCurveTo(17,-25.6,20.5,-29.5),o.bezierCurveTo(24.5,-33.5,24,-40.5,19.5,-44),o.closePath();
-  o.fillStyle=Ie.belly,o.fill();
-  o.strokeStyle=Je,o.lineWidth=ow*.72,o.globalAlpha=.7,o.stroke(),o.globalAlpha=1;
-  o.beginPath(),o.moveTo(-13.5,-34),o.quadraticCurveTo(-12,-31.5,-13,-29.3),o.moveTo(-4,-35),o.quadraticCurveTo(-2.6,-31,-3.2,-27.6),o.moveTo(6.5,-34.5),o.quadraticCurveTo(7.6,-31.5,6.8,-29.4),o.strokeStyle=Je,o.lineWidth=1.05,o.globalAlpha=.3,o.stroke(),o.globalAlpha=1;
-  /* front legs side by side, bouncing alternately; right leg waves when waving */
-  const fl=Math.max(0,Math.sin(Xe))*3.2*he+Math.max(0,Math.sin(Et*5))*3.4*Bt,fr=Math.max(0,-Math.sin(Xe))*3.2*he+Math.max(0,-Math.sin(Et*5))*3.4*Bt;
-  const lg=(cx,lf,rot)=>{
-    o.save(),o.translate(cx,-27),rot&&o.rotate(rot);
-    const bot=26-lf,w=6.3;
-    const lp=()=>{o.beginPath(),o.moveTo(-w,0),o.lineTo(-w,bot-w),o.arc(0,bot-w,w,Math.PI,0,true),o.lineTo(w,0),o.closePath();};
-    lp();
-    const pg=o.createLinearGradient(0,0,0,bot);
-    pg.addColorStop(0,Ie.shade),pg.addColorStop(.5,Ie.paw||Ie.body),pg.addColorStop(1,Ie.belly),o.fillStyle=pg,o.fill();
-    o.save(),lp(),o.clip(),o.beginPath(),o.ellipse(-w*.55,bot*.6,2.3,bot*.36,0,0,7),o.fillStyle="rgba(110,72,46,.10)",o.fill(),o.restore();
-    lp(),o.strokeStyle=Je,o.lineWidth=ow*.95,o.globalAlpha=.88,o.stroke(),o.globalAlpha=1;
-    o.beginPath(),o.moveTo(-2.2,bot-4.9),o.lineTo(-2.2,bot-2.1),o.moveTo(2.2,bot-4.9),o.lineTo(2.2,bot-2.1),o.strokeStyle=Je,o.lineWidth=1.15,o.globalAlpha=.55,o.stroke(),o.globalAlpha=1;
-    o.beginPath(),o.ellipse(-.4,bot-1.7,2.1,.9,0,0,7),o.fillStyle="rgba(255,255,255,.4)",o.fill();
+  td(),o.strokeStyle=Je,o.lineWidth=ow,o.globalAlpha=.92,o.stroke(),o.globalAlpha=1;
+
+  /* ---------- tiny fluffy fur tufts along the silhouette sides ---------- */
+  o.strokeStyle=Je,o.globalAlpha=.4,o.lineWidth=1.1;
+  o.beginPath(),o.moveTo(-25.9,-21.2),o.quadraticCurveTo(-24.6,-19.6,-25.7,-17.8),o.moveTo(-24.9,-13.6),o.quadraticCurveTo(-23.8,-12.0,-24.8,-10.3),o.moveTo(25.9,-19.6),o.quadraticCurveTo(24.6,-18.0,25.7,-16.2),o.moveTo(25.0,-12.0),o.quadraticCurveTo(23.9,-10.5,24.9,-8.8),o.stroke();
+  o.globalAlpha=1;
+
+  /* ---------- short chubby bean front paws, slightly turned in, bouncing alternately ---------- */
+  const fl=Math.max(0,Math.sin(Xe))*2.8*he+Math.max(0,Math.sin(Et*5))*3.0*Bt,fr=Math.max(0,-Math.sin(Xe))*2.8*he+Math.max(0,-Math.sin(Et*5))*3.0*Bt;
+  const lp=(cx,lf,rot)=>{
+    o.save(),o.translate(cx,-5.3-lf),rot&&o.rotate(rot);
+    const pp=()=>{o.beginPath();
+      o.moveTo(0,-4.7),o.bezierCurveTo(-3.4,-4.7,-5.4,-2.6,-5.4,.3),o.bezierCurveTo(-5.4,3.1,-3.2,4.9,0,4.9),o.bezierCurveTo(3.2,4.9,5.4,3.1,5.4,.3),o.bezierCurveTo(5.4,-2.6,3.4,-4.7,0,-4.7),o.closePath();};
+    pp();
+    const pg=o.createLinearGradient(0,-4.7,0,4.9);
+    pg.addColorStop(0,rgbs(bellyC,0)),pg.addColorStop(.34,rgbs(bellyC,.92)),pg.addColorStop(.62,pawC),pg.addColorStop(1,mixc(pawC,bellyC,.55)),o.fillStyle=pg,o.fill();
+    o.save(),pp(),o.clip();
+    o.beginPath(),o.ellipse(0,3.3,4.9,2.6,0,0,7),o.fillStyle="rgba(255,150,140,.22)",o.fill();
+    o.beginPath(),o.ellipse(-3.5,1.6,2.4,4.2,0,0,7),o.fillStyle="rgba(120,70,40,.10)",o.fill();
+    o.restore();
+    const og=o.createLinearGradient(0,-4.7,0,.6);
+    og.addColorStop(0,Je0),og.addColorStop(.45,Je0),og.addColorStop(1,Je);
+    pp(),o.strokeStyle=og,o.lineWidth=ow*.9,o.globalAlpha=.92,o.stroke(),o.globalAlpha=1;
+    o.beginPath(),o.moveTo(-1.8,1.6),o.quadraticCurveTo(-1.9,3.2,-1.8,4.4),o.moveTo(1.8,1.6),o.quadraticCurveTo(1.9,3.2,1.8,4.4),o.strokeStyle=Je,o.lineWidth=1.05,o.globalAlpha=.5,o.stroke(),o.globalAlpha=1;
+    o.beginPath(),o.ellipse(-1.7,-1.5,2.6,1.4,-.2,0,7),o.fillStyle="rgba(255,255,255,.45)",o.fill();
     o.restore();
   };
   const wv=Ft>0?Ft:0;
-  lg(-8.7,fl,0),lg(8.7,fr+wv*12,-wv*(.55+Math.sin(Et*15)*.1));
-  /* collar (curved under the chin) + bell */
-  const cl=()=>{o.beginPath(),o.moveTo(-18.5,-41.5),o.quadraticCurveTo(0,-29.5,18.5,-41.5),o.lineTo(18.5,-34.8),o.quadraticCurveTo(0,-22.8,-18.5,-34.8),o.closePath();};
+  lp(-7.6,fl,0),lp(7.6+wv*5.5,fr+wv*10.5,-wv*(.4+Math.sin(Et*15)*.08));
+
+  /* ---------- fluffy cloud chest ruff (drawn as one soft union of puffs) ---------- */
+  const cs=[[-16.4,-34.2,6.9],[-8.4,-30.6,7.2],[0.2,-28.6,7.7],[8.8,-30.6,7.1],[16.6,-34.4,6.6]];
+  o.strokeStyle=Je,o.lineWidth=ow*.8,o.globalAlpha=.62;
+  o.beginPath(),o.ellipse(0,-33.2,15.9,6.7,0,0,7),o.stroke();
+  for(const c of cs){o.beginPath(),o.arc(c[0],c[1],c[2],0,7),o.stroke()}
+  o.globalAlpha=1;
+  const rug=o.createLinearGradient(0,-41,0,-20.5);
+  rug.addColorStop(0,mixc(bellyC,"#FFFFFF",.32)),rug.addColorStop(.55,bellyC),rug.addColorStop(1,mixc(bellyC,bodyC,.45)),o.fillStyle=rug;
+  o.beginPath(),o.ellipse(0,-33.2,15.9,6.7,0,0,7),o.fill();
+  for(const c of cs){o.beginPath(),o.arc(c[0],c[1],c[2],0,7),o.fill()}
+  o.strokeStyle=Je,o.globalAlpha=.26,o.lineWidth=1.05;
+  o.beginPath(),o.moveTo(-12.6,-29.4),o.quadraticCurveTo(-11.8,-27.6,-12.4,-25.8),o.moveTo(-4.4,-27.6),o.quadraticCurveTo(-3.4,-25.2,-4.0,-22.6),o.moveTo(4.8,-27.8),o.quadraticCurveTo(5.6,-25.6,5.0,-23.2),o.moveTo(12.4,-30.2),o.quadraticCurveTo(13.2,-28.2,12.6,-26.4),o.stroke(),o.globalAlpha=1;
+  o.beginPath(),o.ellipse(-7.0,-33.8,5.4,2.1,-.15,0,7),o.fillStyle="rgba(255,255,255,.42)",o.fill();
+
+  /* ---------- gentle U-shaped collar wrapping the neck + small round bell tucked in fur ---------- */
+  const cl=()=>{o.beginPath(),o.moveTo(-19.0,-43.4),o.quadraticCurveTo(0,-26.2,19.0,-43.4),o.lineTo(18.2,-38.6),o.quadraticCurveTo(0,-21.6,-18.2,-38.6),o.closePath();};
   cl(),o.fillStyle=lc,o.fill();
-  o.save(),cl(),o.clip(),o.beginPath(),o.ellipse(0,-25.2,24,4.8,0,0,7),o.fillStyle=Ie.dark||"rgba(0,0,0,.25)",o.globalAlpha=.36,o.fill(),o.globalAlpha=1;
-  o.beginPath(),o.moveTo(-15,-39.2),o.quadraticCurveTo(0,-30.1,15,-39.2),o.strokeStyle="rgba(255,255,255,.42)",o.lineWidth=1.5,o.stroke(),o.restore();
-  cl(),o.strokeStyle=Je,o.lineWidth=ow*.9,o.stroke();
-  o.save(),o.translate(0,-26.2);
-  o.beginPath(),o.arc(0,0,5.1,0,7);
-  const bgd=o.createRadialGradient(-1.8,-1.8,.6,0,0,5.6);
-  bgd.addColorStop(0,"#FFF8D0"),bgd.addColorStop(.55,"#FFD24A"),bgd.addColorStop(1,"#E0A020"),o.fillStyle=bgd,o.fill(),o.strokeStyle="#9A6A12",o.lineWidth=1.35,o.stroke();
-  o.beginPath(),o.moveTo(-3.4,1.1),o.lineTo(3.4,1.1),o.moveTo(0,1.1),o.lineTo(0,3.1),o.strokeStyle="#9A6A12",o.lineWidth=1.15,o.stroke();
-  o.beginPath(),o.arc(-1.8,-1.8,1.3,0,7),o.fillStyle="rgba(255,255,255,.9)",o.fill(),o.restore();
-  o.beginPath(),o.arc(0,-31.3,1.7,0,7),o.fillStyle="#FFE08A",o.fill(),o.strokeStyle="#9A6A12",o.lineWidth=.9,o.stroke();
-  /* big face on top: chin rests on the collar top */
+  o.save(),cl(),o.clip();
+  o.beginPath(),o.ellipse(0,-27.2,26,4.6,0,0,7),o.fillStyle=Ie.dark||"rgba(0,0,0,.25)",o.globalAlpha=.34,o.fill(),o.globalAlpha=1;
+  o.beginPath(),o.moveTo(-15.5,-41.0),o.quadraticCurveTo(0,-29.6,15.5,-41.0),o.strokeStyle="rgba(255,255,255,.44)",o.lineWidth=1.4,o.stroke();
+  o.restore();
+  cl(),o.strokeStyle=Je,o.lineWidth=ow*.88,o.stroke();
+  o.save(),o.translate(0,-29.0);
+  o.beginPath(),o.arc(0,0,3.9,0,7);
+  const bgd2=o.createRadialGradient(-1.4,-1.4,.5,0,0,4.4);
+  bgd2.addColorStop(0,"#FFF8D0"),bgd2.addColorStop(.55,"#FFD24A"),bgd2.addColorStop(1,"#E0A020"),o.fillStyle=bgd2,o.fill(),o.strokeStyle="#9A6A12",o.lineWidth=1.15,o.stroke();
+  o.beginPath(),o.moveTo(-2.5,.8),o.lineTo(2.5,.8),o.moveTo(0,.8),o.lineTo(0,2.3),o.strokeStyle="#9A6A12",o.lineWidth=1.0,o.stroke();
+  o.beginPath(),o.arc(-1.4,-1.4,1.0,0,7),o.fillStyle="rgba(255,255,255,.9)",o.fill(),o.restore();
+  o.beginPath(),o.arc(0,-33.4,1.35,0,7),o.fillStyle="#FFE08A",o.fill(),o.strokeStyle="#9A6A12",o.lineWidth=.8,o.stroke();
+
+  /* ---------- big face on top: chin sinks softly into the chest ruff ---------- */
   const p=(be.headTilt||0)+(Bt?Math.sin(Et*5)*.07*Bt:0)+.13*Po;
-  o.save(),o.translate(0,-52+Math.abs(Math.sin(Xe))*1.1*he),o.rotate(p);
+  o.save(),o.translate(0,-51.3+Math.abs(Math.sin(Xe))*1.0*he),o.rotate(p);
   const ac=be.kind==="custom"?[-5.31,1.18,1.18]:be.kind==="mango"||be.kind==="toto"?[-4.14,-8.08,.92]:[-5.54,-7.77,1.23];
   be.accessory&&(o.save(),o.translate(ac[0],ac[1]),o.scale(ac[2],ac[2]),gt(o,be.accessory,Et,be.kind,"back"),o.restore());
   be.kind==="custom"?de(o,be):be.kind==="mango"||be.kind==="toto"?(o.save(),o.translate(0,-9),o.scale(.92,.92),fe(o,be.kind,be),o.restore()):(o.save(),o.translate(-4.28,-10.07),o.scale(1.07,1.07),Be(o,be.kind,be),o.restore());
