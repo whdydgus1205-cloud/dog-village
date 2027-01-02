@@ -1881,13 +1881,15 @@ body.field-on .tabs, body.field-on #topbar { visibility: hidden; } .sqAsk { z-in
 .cropBgBox { background: #FFF9F0; border: 1px solid #F3D9B8; border-radius: 14px; padding: 8px 8px 6px; margin: 8px 0 4px; }
 .cropBgAuto { width: 100%; min-height: 46px; border-radius: 13px; border: 2px solid #F0B45E; background: linear-gradient(180deg, #FFF2C8, #FFDFA0); font-family: var(--disp); font-size: 15px; color: #7A3F12; cursor: pointer; touch-action: manipulation; transition: transform .1s, filter .12s; }
 .cropBgAuto:active { transform: scale(.97); filter: brightness(.97); }
-.cropBgTools { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 6px; margin-top: 6px; }
+.cropBgTools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
+.cropBgTools .cropBgT { font-size: 12px; padding: 0 2px; }
 .cropBgT { min-height: 44px; border-radius: 13px; border: 1px solid #F0DAC0; background: #FFFDF9; font-family: var(--disp); font-size: 13px; color: var(--brown); cursor: pointer; padding: 0 4px; touch-action: manipulation; transition: transform .1s, background .12s, border-color .12s; }
 .cropBgT.on { border-color: #FF9A78; background: #FFEFE5; color: #C2553A; box-shadow: 0 3px 10px rgba(240, 140, 100, .22); }
 .cropBgT:active { transform: scale(.96); }
 .cropBgT:disabled { opacity: .45; }
 .cropBgBox .cropSliderRow { margin-top: 2px; }
 .cropBgNote { font-size: 10.5px; line-height: 1.42; color: #8A6447; margin-top: 2px; text-wrap: pretty; }
+.cropBgWarn { font-size: 11px; line-height: 1.4; color: #B0532F; background: #FFF3E4; border-radius: 8px; padding: 4px 8px; margin: 2px 0 3px; text-wrap: pretty; }
 #onboardRegister { display: flex; align-items: center; justify-content: center; cursor: pointer; width: 100%; box-sizing: border-box; touch-action: manipulation; }
 .onboardRights { margin: 8px 0 0; padding: 8px 10px; border-radius: 12px; background: #FFF3E2; border: 1px solid #FFD9B0; font-size: 11px; line-height: 1.45; color: #7A4A2A; text-align: left; }
 .onboardSteps4 { margin-bottom: 6px; }
